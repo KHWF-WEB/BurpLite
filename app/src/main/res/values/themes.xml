@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.BurpLite" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/burp_orange</item>
+        <item name="colorPrimaryDark">@color/burp_dark</item>
+        <item name="colorAccent">@color/burp_orange</item>
+    </style>
+</resources>
