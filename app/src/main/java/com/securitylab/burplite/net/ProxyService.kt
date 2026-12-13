@@ -2,6 +2,7 @@ package com.securitylab.burplite.net
 
 import android.app.*
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
 import androidx.core.app.NotificationCompat
@@ -21,7 +22,17 @@ class ProxyService : Service() {
         val port = intent?.getIntExtra("port", 8080) ?: 8080
         TransactionStore.listenPort = port
 
-        startForeground(1, buildNotification(port))
+        // POST_NOTIFICATIONS only controls drawer visibility; a foreground service still needs its notification.
+        val notification = buildNotification(port)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(
+                1,
+                notification,
+                ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            )
+        } else {
+            startForeground(1, notification)
+        }
 
         if (server == null) {
             server = HttpProxyServer(port)
